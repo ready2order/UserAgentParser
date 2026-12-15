@@ -125,11 +125,10 @@ class UserAgentApiCom extends AbstractHttpProvider
         try {
             $response = $this->getResponse($request);
         } catch (Exception\RequestException $ex) {
-            // @var $prevEx \GuzzleHttp\Exception\ClientException
-            $prevEx = $ex->getPrevious();
+            $errorResponse = $this->getErrorResponse($ex);
 
-            if ($prevEx->hasResponse() === true && $prevEx->getResponse()->getStatusCode() === 400) {
-                $content = $prevEx->getResponse()
+            if ($errorResponse !== null && $errorResponse->getStatusCode() === 400) {
+                $content = $errorResponse
                     ->getBody()
                     ->getContents();
                 $content = json_decode($content);

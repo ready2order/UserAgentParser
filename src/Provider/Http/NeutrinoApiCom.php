@@ -164,10 +164,9 @@ class NeutrinoApiCom extends AbstractHttpProvider
         try {
             $response = $this->getResponse($request);
         } catch (Exception\RequestException $ex) {
-            // @var $prevEx \GuzzleHttp\Exception\ClientException
-            $prevEx = $ex->getPrevious();
+            $errorResponse = $this->getErrorResponse($ex);
 
-            if ($prevEx->hasResponse() === true && $prevEx->getResponse()->getStatusCode() === 403) {
+            if ($errorResponse !== null && $errorResponse->getStatusCode() === 403) {
                 throw new Exception\InvalidCredentialsException('Your API userId "' . $this->apiUserId . '" and key "' . $this->apiKey . '" is not valid for ' . $this->getName(), 0, $ex);
             }
 

@@ -3,9 +3,11 @@
 namespace UserAgentParser\Provider\Http;
 
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\RequestException as GuzzleHttpException;
 use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 use UserAgentParser\Exception;
 use UserAgentParser\Provider\AbstractProvider;
 
@@ -54,5 +56,18 @@ abstract class AbstractHttpProvider extends AbstractProvider
         }
 
         return $response;
+    }
+
+    /**
+     * The 4xx/5xx response behind a failed request, if the server sent one.
+     *
+     * BadResponseException carries the response in Guzzle 7 and 8 alike;
+     * Guzzle 8 removed hasResponse()/getResponse() from RequestException.
+     */
+    protected function getErrorResponse(Exception\RequestException $ex): ?ResponseInterface
+    {
+        $previous = $ex->getPrevious();
+
+        return $previous instanceof BadResponseException ? $previous->getResponse() : null;
     }
 }
