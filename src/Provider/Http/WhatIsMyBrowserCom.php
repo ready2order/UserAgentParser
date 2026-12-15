@@ -157,7 +157,7 @@ class WhatIsMyBrowserCom extends AbstractHttpProvider
             'user_agent' => $userAgent,
         ];
 
-        $body = http_build_query($params, null, '&');
+        $body = http_build_query($params, '', '&');
 
         $request = new Request('POST', self::$uri, [], $body);
 

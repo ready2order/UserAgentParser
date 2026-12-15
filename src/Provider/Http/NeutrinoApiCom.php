@@ -155,7 +155,7 @@ class NeutrinoApiCom extends AbstractHttpProvider
             'user-agent' => $userAgent,
         ];
 
-        $body = http_build_query($params, null, '&');
+        $body = http_build_query($params, '', '&');
 
         $request = new Request('POST', self::$uri, [
             'Content-Type' => 'application/x-www-form-urlencoded',
