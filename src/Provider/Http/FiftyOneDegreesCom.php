@@ -137,11 +137,10 @@ class FiftyOneDegreesCom extends AbstractHttpProvider
         try {
             $response = $this->getResponse($request);
         } catch (Exception\RequestException $ex) {
-            // @var $prevEx \GuzzleHttp\Exception\ClientException
-            $prevEx = $ex->getPrevious();
+            $errorResponse = $this->getErrorResponse($ex);
 
-            if ($prevEx->hasResponse() === true && $prevEx->getResponse()->getStatusCode() === 403) {
-                throw new Exception\InvalidCredentialsException('Your API key "' . $this->apiKey . '" is not valid for ' . $this->getName(), null, $ex);
+            if ($errorResponse !== null && $errorResponse->getStatusCode() === 403) {
+                throw new Exception\InvalidCredentialsException('Your API key "' . $this->apiKey . '" is not valid for ' . $this->getName(), 0, $ex);
             }
 
             throw $ex;
